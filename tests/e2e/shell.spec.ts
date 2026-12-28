@@ -50,7 +50,7 @@ async function fakeShare(page: Page, refuse = false) {
 test.describe("start page", () => {
   test("says the same before and after scripts arrive, and the editor waits for a file", async ({ page, request }) => {
     const html = await (await request.get("/")).text();
-    for (const key of ["title", "open", "drop", "promise", "sample", "about", "source"] as const) expect(html).toContain(`>${COPY.en[key]}<`);
+    for (const key of ["beta", "title", "open", "drop", "promise", "sample", "about", "source"] as const) expect(html).toContain(`>${COPY.en[key]}<`);
     for (const path of ["/sitemap.xml", "/robots.txt", "/404.html", "/sample.pdf"]) expect((await request.get(path)).ok(), path).toBe(true);
     const loaded: string[] = [];
     page.on("request", (r) => loaded.push(r.url()));

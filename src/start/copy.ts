@@ -4,6 +4,7 @@ export type Lang = "ar" | "bn" | "zh" | "en" | "fr" | "ru" | "es";
 export interface Copy {
   name: string;
   dir?: "rtl";
+  beta: string;
   title: string;
   open: string;
   drop: string;
@@ -20,6 +21,7 @@ export const COPY: Record<Lang, Copy> = {
   ar: {
     name: "العربية",
     dir: "rtl",
+    beta: "نسخة تجريبية",
     title: "عدّل ملف PDF مجانًا",
     open: "افتح ملف PDF",
     drop: "أو أفلته هنا",
@@ -33,6 +35,7 @@ export const COPY: Record<Lang, Copy> = {
   },
   bn: {
     name: "বাংলা",
+    beta: "পরীক্ষামূলক সংস্করণ",
     title: "বিনামূল্যে PDF সম্পাদনা করুন",
     open: "PDF খুলুন",
     drop: "অথবা এখানে ছেড়ে দিন",
@@ -46,6 +49,7 @@ export const COPY: Record<Lang, Copy> = {
   },
   zh: {
     name: "中文",
+    beta: "测试版",
     title: "免费编辑 PDF",
     open: "打开 PDF",
     drop: "或拖放到这里",
@@ -59,6 +63,7 @@ export const COPY: Record<Lang, Copy> = {
   },
   en: {
     name: "English",
+    beta: "Beta",
     title: "Edit your PDF, free",
     open: "Open a PDF",
     drop: "or drop it here",
@@ -72,6 +77,7 @@ export const COPY: Record<Lang, Copy> = {
   },
   fr: {
     name: "Français",
+    beta: "Version bêta",
     title: "Modifiez votre PDF, gratuitement",
     open: "Ouvrir un PDF",
     drop: "ou déposez-le ici",
@@ -85,6 +91,7 @@ export const COPY: Record<Lang, Copy> = {
   },
   ru: {
     name: "Русский",
+    beta: "Бета-версия",
     title: "Редактируйте PDF бесплатно",
     open: "Открыть PDF",
     drop: "или перетащите его сюда",
@@ -98,6 +105,7 @@ export const COPY: Record<Lang, Copy> = {
   },
   es: {
     name: "Español",
+    beta: "Versión beta",
     title: "Edite su PDF gratis",
     open: "Abrir un PDF",
     drop: "o suéltelo aquí",

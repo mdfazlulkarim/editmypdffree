@@ -1,4 +1,6 @@
-# Edit My PDF Free
+# Edit My PDF Free (beta)
+
+https://editmypdffree.com
 
 A free PDF editor that runs in the browser. No login, no ads, no watermark. Files are never uploaded.
 
@@ -26,6 +28,11 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## Publish
+
+`wrangler.jsonc` describes the site for Cloudflare: plain files, no server code. It is built with `npm run build` and
+published with `npx wrangler deploy`.
 
 ## Translate
 

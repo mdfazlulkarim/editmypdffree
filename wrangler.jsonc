@@ -1,0 +1,13 @@
+{
+  // The whole site is static files: nothing runs on a server and nothing is stored.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "editmypdffree",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "editmypdffree.com", "custom_domain": true },
+    { "pattern": "www.editmypdffree.com", "custom_domain": true }
+  ]
+}
