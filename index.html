@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Edit My PDF Free: no login, no ads</title>
+    <meta name="description" content="Edit the text in a PDF, sign it, or make a scan editable. Free, no login, no ads, no watermark. Your file stays on your device." />
+    <link rel="canonical" href="https://editmypdffree.com/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e4e8ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Edit My PDF Free" />
+    <meta property="og:description" content="No login. No ads. Your file stays on your device." />
+    <meta property="og:url" content="https://editmypdffree.com/" />
+    <style>
+      :root { --p-desk: #e4e8ee; --p-sheet: #fff; --p-ink: #14181f; --p-soft: #4a5361; --p-bad: #b3261e; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) { --p-desk: #0f1114; --p-sheet: #191c21; --p-ink: #e8eaee; --p-soft: #a4abb7; --p-bad: #ff8f85; }
+      }
+      html[data-theme="dark"] { --p-desk: #0f1114; --p-sheet: #191c21; --p-ink: #e8eaee; --p-soft: #a4abb7; --p-bad: #ff8f85; }
+      html { background: var(--p-desk); }
+      body { margin: 0; }
+      #start {
+        display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 20px;
+        min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 40px 20px 16px; color: var(--p-ink);
+        font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Bengali", "Noto Sans SC", sans-serif;
+      }
+      #start[hidden], #start [hidden] { display: none; }
+      #start main {
+        display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; flex-grow: 1;
+        width: 100%; max-width: 720px; box-sizing: border-box; padding: clamp(28px, 6vw, 72px); background: var(--p-sheet);
+        box-shadow: 0 1px 2px rgb(20 24 31 / .12), 0 18px 48px rgb(20 24 31 / .1);
+      }
+      #start[data-over] main { outline: 4px solid #ffe14d; }
+      #start h1 { margin: 0; font-size: clamp(38px, 7vw, 66px); line-height: 1.18; font-weight: 700; text-wrap: balance; }
+      #start p { margin: 0; font-size: 19px; line-height: 1.55; }
+      :where(#start) button { font: inherit; color: inherit; cursor: pointer; }
+      #start :focus-visible { outline: 3px solid var(--p-ink); outline-offset: 3px; }
+      #open { min-height: 72px; padding: 12px 32px; border: 0; background: #ffe14d; color: #14181f; font-size: 27px; font-weight: 650; }
+      #open:hover { background: #ffd61f; }
+      #open:disabled { opacity: .6; cursor: default; }
+      .p-soft { color: var(--p-soft); }
+      .p-text { min-height: 44px; padding: 0; border: 0; background: none; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; }
+      #status { min-height: 1.55em; font-weight: 600; }
+      #status[data-error] { color: var(--p-bad); }
+      .p-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 24px; }
+      .p-row a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 16px; text-underline-offset: 4px; }
+      .p-row .p-text { font-size: 16px; }
+      .p-lang { min-height: 44px; padding: 0 14px; border: 0; background: none; font-size: 16px; }
+      .p-lang[aria-pressed="true"] { background: var(--p-sheet); font-weight: 700; }
+      .boot-retry {
+        position: fixed; right: 12px; bottom: 12px; left: 12px; z-index: 100; display: flex; flex-wrap: wrap; align-items: center;
+        justify-content: space-between; gap: 12px; max-width: 480px; margin: 0 auto; padding: 14px 16px; border: 1px solid #808693;
+        background: #fff; color: #14181f; font: 15px/1.45 system-ui, sans-serif;
+      }
+      .boot-retry p { flex: 1 1 200px; margin: 0; }
+      .boot-retry button { min-width: 96px; min-height: 44px; border: 0; background: #ffe14d; color: #14181f; font: 600 15px system-ui, sans-serif; }
+    </style>
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <!-- English copy as in src/start/copy.ts: it paints before any script has arrived -->
+    <div id="start" lang="en">
+      <main>
+        <h1 data-t="title">Edit your PDF, free</h1>
+        <button type="button" id="open" data-t="open">Open a PDF</button>
+        <p class="p-soft" data-t="drop">or drop it here</p>
+        <p data-t="promise">No login. No ads. Your file stays on your device.</p>
+        <button type="button" id="resume" class="p-text" data-t="resume" hidden>Continue unsaved work</button>
+        <p id="status" role="status"></p>
+        <noscript><p>This page needs JavaScript to edit files.</p></noscript>
+      </main>
+      <footer>
+        <div class="p-row" role="group" aria-label="Language" dir="ltr">
+          <button type="button" class="p-lang" data-lang="ar" lang="ar">العربية</button>
+          <button type="button" class="p-lang" data-lang="bn" lang="bn">বাংলা</button>
+          <button type="button" class="p-lang" data-lang="zh" lang="zh">中文</button>
+          <button type="button" class="p-lang" data-lang="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" class="p-lang" data-lang="fr" lang="fr">Français</button>
+          <button type="button" class="p-lang" data-lang="ru" lang="ru">Русский</button>
+          <button type="button" class="p-lang" data-lang="es" lang="es">Español</button>
+        </div>
+        <div class="p-row">
+          <button type="button" id="sample" class="p-text" data-t="sample">Try a sample</button>
+          <button type="button" id="about" class="p-text" data-t="about">Privacy and limits</button>
+          <a href="https://github.com/mdfazlulkarim/editmypdffree" target="_blank" rel="noreferrer" data-t="source">Source code</a>
+        </div>
+      </footer>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/start/main.ts"></script>
+  </body>
+</html>
