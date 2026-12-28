@@ -223,7 +223,7 @@ a.sh-btn {
 .sh-link {
   min-width: var(--tap);
   min-height: var(--tap);
-  text-align: left;
+  text-align: start;
   padding: 0;
   border: 0;
   background: none;
@@ -266,7 +266,7 @@ textarea.sh-input {
   resize: vertical;
 }
 select.sh-input {
-  padding-right: var(--space-2);
+  padding-inline-end: var(--space-2);
 }
 .sh-input::placeholder {
   color: var(--muted);
@@ -536,7 +536,7 @@ select.sh-input {
 h1.sh-filename {
   flex: 0 1 auto;
   max-width: 260px;
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
   font-size: 0.875rem;
 }
 .sh-filename-text {
@@ -562,7 +562,7 @@ h1.sh-filename {
   border: 0;
   border-radius: var(--radius-sm);
   background: none;
-  text-align: left;
+  text-align: start;
   line-height: 1.25;
 }
 .sh-filename-line {
@@ -598,7 +598,7 @@ h1.sh-filename {
   }
 }
 .sh-pagenav {
-  margin-left: var(--space-2);
+  margin-inline-start: var(--space-2);
 }
 .sh-pagenav form {
   display: flex;
@@ -621,7 +621,7 @@ h1.sh-filename {
 .sh-download {
   display: flex;
   gap: 1px;
-  margin-left: var(--space-1);
+  margin-inline-start: var(--space-1);
 }
 .sh-download .sh-btn {
   min-height: 40px;
@@ -664,7 +664,7 @@ h1.sh-filename {
   width: calc(var(--rail-w) + var(--safe-left));
   padding: var(--space-2) 0 var(--space-2) var(--safe-left);
   overflow-y: auto;
-  border-right: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
   background: var(--surface);
   scrollbar-width: none;
 }
@@ -786,7 +786,7 @@ html[data-keyboard] .sh-bottom {
   line-height: 1.35;
 }
 .sh-options-hint strong {
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
   color: var(--text);
   font-weight: 600;
 }
@@ -798,7 +798,7 @@ html[data-keyboard] .sh-bottom {
   gap: 0 var(--space-1);
 }
 .sh-options-done {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--accent);
 }
 .sh-options-tray {
@@ -881,7 +881,7 @@ html[data-keyboard] .sh-bottom {
     flex-wrap: nowrap;
   }
   .sh-options-done {
-    margin-left: var(--space-3);
+    margin-inline-start: var(--space-3);
   }
 }
 .sh-stepper {
@@ -928,7 +928,7 @@ html[data-keyboard] .sh-bottom {
   padding: 0;
   border: 0;
   background: none;
-  text-align: left;
+  text-align: start;
 }
 
 /* ---------- panels, sheets, dialogs ---------- */
@@ -1091,7 +1091,7 @@ html[data-keyboard] .sh-bottom {
   width: calc(var(--panel-w) + var(--safe-right));
   min-height: 0;
   padding-right: var(--safe-right);
-  border-left: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
   background: var(--surface);
 }
 @media (max-width: 1100px) {
@@ -1162,7 +1162,7 @@ html[data-keyboard] .sh-bottom {
   padding: var(--space-1) var(--space-4);
   border: 0;
   background: none;
-  text-align: left;
+  text-align: start;
 }
 @media (hover: hover) {
   .sh-item:hover {
@@ -1177,7 +1177,7 @@ html[data-keyboard] .sh-bottom {
   color: var(--muted);
 }
 .sh-item small {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--muted);
   font-size: 0.75rem;
 }
@@ -1569,7 +1569,7 @@ body:has(.sh-start) .sh-toasts {
   padding: var(--space-2) var(--space-4);
   border: 0;
   background: none;
-  text-align: left;
+  text-align: start;
   overflow-wrap: anywhere;
 }
 .sh-results button span {
@@ -1806,13 +1806,13 @@ body:has(.sh-start) .sh-toasts {
 .sh-fonts small {
   color: var(--muted);
   font-size: 0.75rem;
-  text-align: right;
+  text-align: end;
 }
 .sh-prose h3 {
   margin-top: var(--space-2);
 }
 .sh-prose > ul {
-  padding-left: 18px;
+  padding-inline-start: 18px;
   list-style: disc;
 }
 .sh-prose li + li {
@@ -1935,7 +1935,7 @@ body:has(.sh-start) .sh-toasts {
   flex-direction: column;
   width: var(--sidebar-w);
   min-height: 0;
-  border-right: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
   background: var(--surface);
 }
 .sh-sidebar ol {
@@ -2048,7 +2048,7 @@ body:has(.sh-start) .sh-toasts {
 }
 .sh-keys dd {
   margin: 0;
-  text-align: right;
+  text-align: end;
 }
 
 .sh-busy-card small {
@@ -2177,4 +2177,11 @@ body:has(.sh-start) .sh-toasts {
   .sh-progress span {
     transition: none;
   }
+}
+
+/* ---------- right-to-left languages ---------- */
+
+/* pages keep their own coordinates; only the frame around them is mirrored */
+[dir="rtl"] .sh-viewer {
+  direction: ltr;
 }

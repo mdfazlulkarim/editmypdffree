@@ -1,11 +1,12 @@
 /** The editor. Loaded by the start page (src/start/main.ts) when there is something to open. */
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, type Root } from "react-dom/client";
 import { App } from "./App";
 import { warmUpEngine } from "./engine/client";
 import { useStore } from "./store";
 import { openSample as sample } from "./ui/shell/actions";
 import { prefetchEngine, useBoot } from "./ui/shell/boot";
+import { direction, loadLanguage } from "./i18n";
 import "./ui/tokens.css";
 
 export interface StartPage {
@@ -26,9 +27,20 @@ export function launch(page: StartPage): void {
     if (open !== (before.doc !== null || before.image !== null)) page.setVisible(!open);
     if (s.openError !== before.openError) page.setError(s.openError);
   });
-  createRoot(document.getElementById("root")!).render(
+}
+
+const element = document.getElementById("root")!;
+let root: Root | null = null;
+
+/** draws the editor in this language; called again when another one is chosen on the start page */
+export async function setLanguage(lang: string): Promise<void> {
+  await loadLanguage(lang);
+  element.lang = lang;
+  element.dir = direction(lang);
+  root ??= createRoot(element);
+  root.render(
     <StrictMode>
-      <App />
+      <App key={lang} />
     </StrictMode>,
   );
 }

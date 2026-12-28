@@ -13,13 +13,13 @@ const LIST_LIMIT = 200;
 
 function Context({ match, query }: { match: FindMatch; query: string }) {
   const at = match.context.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());
-  if (at < 0) return <>{match.context}</>;
+  if (at < 0) return <span translate="no">{match.context}</span>;
   return (
-    <>
+    <span translate="no">
       {match.context.slice(0, at)}
       <mark>{match.context.slice(at, at + query.length)}</mark>
       {match.context.slice(at + query.length)}
-    </>
+    </span>
   );
 }
 

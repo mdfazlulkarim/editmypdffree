@@ -1,8 +1,11 @@
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [react()],
+  // labels are translated as they are put on the page, see src/i18n
+  plugins: [react({ jsxImportSource: "@i18n" })],
+  resolve: { alias: { "@i18n": fileURLToPath(new URL("./src/i18n", import.meta.url)) } },
   server: { port: 5180, strictPort: true },
   preview: { port: 4180, strictPort: true },
   optimizeDeps: { exclude: ["mupdf", "harfbuzzjs"] },

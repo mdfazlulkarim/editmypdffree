@@ -54,6 +54,7 @@ for (const node of page.querySelectorAll<HTMLElement>("[data-lang]"))
       // the choice then lasts for this visit
     }
     render();
+    void editor?.then((module) => module.setLanguage(lang));
   });
 
 /* ---------- the editor, on demand ---------- */
@@ -62,7 +63,7 @@ type Editor = typeof import("../editor-main");
 let editor: Promise<Editor> | null = null;
 
 function loadEditor(): Promise<Editor> {
-  editor ??= import("../editor-main").then((module) => {
+  editor ??= import("../editor-main").then(async (module) => {
     module.launch({
       setVisible: (visible) => {
         page.hidden = !visible;
@@ -77,6 +78,7 @@ function loadEditor(): Promise<Editor> {
         render();
       },
     });
+    await module.setLanguage(lang);
     return module;
   });
   // a lost connection must not block the next try

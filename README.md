@@ -14,7 +14,8 @@ The start page is a few kilobytes. The editor is downloaded only when a file is 
 - Editing is line by line. Text does not reflow.
 - On scans, replaced text is covered, not erased. Use Redact to remove content for good.
 - A substitute font may look slightly different from the original.
-- The start page is in the six UN languages and Bangla. The editor menus are in English for now.
+- The start page is in the six UN languages and Bangla. The editor menus are in English, Arabic and Bangla so far,
+  and the picture editor is in English.
 
 ## Develop
 
@@ -25,6 +26,11 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## Translate
+
+The editor is written in English and labels are looked up as they are shown. To add a language, copy `src/i18n/bn.ts`,
+translate the right-hand side and list it in `src/i18n/index.ts`. Corrections are welcome.
 
 ## Licence and credit
 

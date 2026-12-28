@@ -122,7 +122,7 @@ export function Preview({ spec, scale, field, ghostText, active, caret, touch, b
           />
         )}
         {/* with a field this copy is unseen: it gives the box its height and marks where the caret is */}
-        <div className="pv-text pv-text-block" dir="auto" style={field ? { ...style, visibility: "hidden" } : style} aria-hidden={field ? true : undefined}>
+        <div translate="no" className="pv-text pv-text-block" dir="auto" style={field ? { ...style, visibility: "hidden" } : style} aria-hidden={field ? true : undefined}>
           {spec.text.slice(0, caret ?? spec.text.length)}
           {caret != null && <span className="pv-caret-mark" data-pv-caret />}
           {spec.text.slice(caret ?? spec.text.length)}
@@ -206,7 +206,7 @@ export function Preview({ spec, scale, field, ghostText, active, caret, touch, b
         />
       ) : (
         !ghostText && (
-          <div
+          <div translate="no"
             className="pv-text"
             dir="auto"
             style={{
